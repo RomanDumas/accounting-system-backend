@@ -1,7 +1,7 @@
 package com.accountingsystem.warehouse;
 
-import com.accountingsystem.catalog.Product;
-import com.accountingsystem.catalog.Sellable;
+import com.accountingsystem.catalog.domain.Product;
+import com.accountingsystem.catalog.domain.Sellable;
 
 import java.util.List;
 

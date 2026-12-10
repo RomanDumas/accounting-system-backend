@@ -1,9 +1,17 @@
 package com.accountingsystem.warehouse;
 
-import com.accountingsystem.catalog.Product;
-import com.accountingsystem.catalog.ProductCategory;
-import com.accountingsystem.catalog.Sellable;
-import com.accountingsystem.users.Employee;
+import com.accountingsystem.catalog.domain.Product;
+import com.accountingsystem.catalog.domain.ProductCategory;
+import com.accountingsystem.catalog.domain.Sellable;
+import com.accountingsystem.users.domain.Employee;
+import com.accountingsystem.warehouse.domain.DiscrepancyResolution;
+import com.accountingsystem.warehouse.domain.InventoryAct;
+import com.accountingsystem.warehouse.domain.StockTransfer;
+import com.accountingsystem.warehouse.domain.Store;
+import com.accountingsystem.warehouse.domain.Supplier;
+import com.accountingsystem.warehouse.domain.SupplyOrder;
+import com.accountingsystem.warehouse.domain.WriteOffDocument;
+import com.accountingsystem.warehouse.domain.WriteOffReason;
 
 import java.time.LocalDate;
 import java.util.List;

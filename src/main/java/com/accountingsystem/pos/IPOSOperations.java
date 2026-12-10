@@ -1,6 +1,19 @@
 package com.accountingsystem.pos;
 
-import com.accountingsystem.users.Employee;
+import com.accountingsystem.pos.domain.CashDenomination;
+import com.accountingsystem.pos.domain.CashOperation;
+import com.accountingsystem.pos.domain.CashRegister;
+import com.accountingsystem.pos.domain.CashierCashRegister;
+import com.accountingsystem.pos.domain.FiscalReport;
+import com.accountingsystem.pos.domain.PaymentType;
+import com.accountingsystem.pos.domain.Receipt;
+import com.accountingsystem.pos.domain.ReceiptStatus;
+import com.accountingsystem.pos.domain.RegisterMode;
+import com.accountingsystem.pos.domain.SelfServiceCashRegister;
+import com.accountingsystem.pos.domain.Shift;
+import com.accountingsystem.pos.domain.XReport;
+import com.accountingsystem.pos.domain.ZReport;
+import com.accountingsystem.users.domain.Employee;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

@@ -1,6 +1,7 @@
 package com.accountingsystem.pricetag;
 
-import com.accountingsystem.catalog.Product;
+import com.accountingsystem.catalog.domain.Product;
+import com.accountingsystem.pricetag.domain.PriceTag;
 
 import java.util.List;
 

@@ -1,5 +1,8 @@
 package com.accountingsystem.pos;
 
+import com.accountingsystem.integration.scheduler.SystemScheduler;
+import com.accountingsystem.pos.domain.Shift;
+
 import java.util.List;
 
 /**

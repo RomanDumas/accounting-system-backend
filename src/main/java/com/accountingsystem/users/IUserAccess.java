@@ -1,5 +1,8 @@
 package com.accountingsystem.users;
 
+import com.accountingsystem.users.domain.Employee;
+import com.accountingsystem.users.domain.EmployeeRole;
+
 import java.util.List;
 import java.util.Optional;
 

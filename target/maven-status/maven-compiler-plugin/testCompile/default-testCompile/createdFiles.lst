@@ -1,4 +1,4 @@
-com\accountingsystem\pos\PosFoodServiceAndSelfServiceTest$1.class
-com\accountingsystem\pos\PosFiscalPrroAndZReportTest.class
-com\accountingsystem\warehouse\WarehouseInventoryAndTransferTest.class
-com\accountingsystem\pos\PosFoodServiceAndSelfServiceTest.class
+com\accountingsystem\pos\service\PosFiscalPrroAndZReportTest.class
+com\accountingsystem\pos\service\PosFoodServiceAndSelfServiceTest$1.class
+com\accountingsystem\pos\service\PosFoodServiceAndSelfServiceTest.class
+com\accountingsystem\warehouse\service\WarehouseInventoryAndTransferTest.class

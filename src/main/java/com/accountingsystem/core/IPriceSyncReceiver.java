@@ -1,5 +1,7 @@
 package com.accountingsystem.core;
 
+import com.accountingsystem.integration.network.CentralNetworkServer;
+
 import java.math.BigDecimal;
 import java.util.Map;
 

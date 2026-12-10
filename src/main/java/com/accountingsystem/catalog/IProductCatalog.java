@@ -1,5 +1,10 @@
 package com.accountingsystem.catalog;
 
+import com.accountingsystem.catalog.domain.Product;
+import com.accountingsystem.catalog.domain.ProductCategory;
+import com.accountingsystem.catalog.domain.Sellable;
+import com.accountingsystem.integration.network.CentralNetworkServer;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;

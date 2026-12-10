@@ -1,18 +1,37 @@
 package com.accountingsystem.config;
 
-import com.accountingsystem.catalog.*;
-import com.accountingsystem.pos.CashierCashRegister;
-import com.accountingsystem.pos.CashierCashRegisterRepository;
-import com.accountingsystem.pos.RegisterMode;
-import com.accountingsystem.pos.SelfServiceCashRegister;
-import com.accountingsystem.pos.SelfServiceCashRegisterRepository;
-import com.accountingsystem.pos.TerminalState;
-import com.accountingsystem.users.Client;
-import com.accountingsystem.users.ClientRepository;
-import com.accountingsystem.users.Employee;
-import com.accountingsystem.users.EmployeeRepository;
-import com.accountingsystem.users.EmployeeRole;
-import com.accountingsystem.warehouse.*;
+import com.accountingsystem.catalog.domain.AlcoProduct;
+import com.accountingsystem.catalog.domain.FoodServiceProduct;
+import com.accountingsystem.catalog.domain.Ingredient;
+import com.accountingsystem.catalog.domain.LooseProduct;
+import com.accountingsystem.catalog.domain.Product;
+import com.accountingsystem.catalog.domain.ProductCategory;
+import com.accountingsystem.catalog.domain.RegularProduct;
+import com.accountingsystem.catalog.domain.TobaccoProduct;
+import com.accountingsystem.catalog.domain.UnitOfMeasure;
+import com.accountingsystem.catalog.repository.IngredientRepository;
+import com.accountingsystem.catalog.repository.ProductRepository;
+import com.accountingsystem.pos.domain.CashierCashRegister;
+import com.accountingsystem.pos.domain.RegisterMode;
+import com.accountingsystem.pos.domain.SelfServiceCashRegister;
+import com.accountingsystem.pos.domain.TerminalState;
+import com.accountingsystem.pos.repository.CashierCashRegisterRepository;
+import com.accountingsystem.pos.repository.SelfServiceCashRegisterRepository;
+import com.accountingsystem.users.domain.Client;
+import com.accountingsystem.users.domain.Employee;
+import com.accountingsystem.users.domain.EmployeeRole;
+import com.accountingsystem.users.repository.ClientRepository;
+import com.accountingsystem.users.repository.EmployeeRepository;
+import com.accountingsystem.warehouse.domain.DocumentStatus;
+import com.accountingsystem.warehouse.domain.StockItem;
+import com.accountingsystem.warehouse.domain.StockTransfer;
+import com.accountingsystem.warehouse.domain.Store;
+import com.accountingsystem.warehouse.domain.TransferStatus;
+import com.accountingsystem.warehouse.domain.Warehouse;
+import com.accountingsystem.warehouse.repository.StockTransferRepository;
+import com.accountingsystem.warehouse.repository.StoreRepository;
+import com.accountingsystem.warehouse.repository.SupplierRepository;
+import com.accountingsystem.warehouse.repository.WarehouseRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.Hibernate;
@@ -448,22 +467,22 @@ public class DataSeeder implements CommandLineRunner {
                         && !"ING-MILK-PLANT".equals(p.getBarcode())))
                 .toList();
 
-        List<com.accountingsystem.warehouse.Supplier> existing = supplierRepository.findAll();
+        List<com.accountingsystem.warehouse.domain.Supplier> existing = supplierRepository.findAll();
 
-        com.accountingsystem.warehouse.Supplier dairySupplier = findOrCreateSupplier(existing, "ТОВ Молочний Світ",
+        com.accountingsystem.warehouse.domain.Supplier dairySupplier = findOrCreateSupplier(existing, "ТОВ Молочний Світ",
                 "м. Київ, вул. Промислова, 14", "34567890", "+380442221100");
         syncSupplierAssortment(dairySupplier, dairyAssortment);
 
-        com.accountingsystem.warehouse.Supplier alcoSupplier = findOrCreateSupplier(existing, "ТД Напої та Тютюн",
+        com.accountingsystem.warehouse.domain.Supplier alcoSupplier = findOrCreateSupplier(existing, "ТД Напої та Тютюн",
                 "м. Львів, вул. Городоцька, 210", "41234567", "+380322998877");
         syncSupplierAssortment(alcoSupplier, alcoTobaccoAssortment);
 
-        com.accountingsystem.warehouse.Supplier gastroSupplier = findOrCreateSupplier(existing, "ТОВ ГастроПостач",
+        com.accountingsystem.warehouse.domain.Supplier gastroSupplier = findOrCreateSupplier(existing, "ТОВ ГастроПостач",
                 "м. Київ, вул. Логістична, 8", "39876543", "+380443334455");
         syncSupplierAssortment(gastroSupplier, gastroAssortment);
     }
 
-    private void syncSupplierAssortment(com.accountingsystem.warehouse.Supplier supplier, List<Product> assortment) {
+    private void syncSupplierAssortment(com.accountingsystem.warehouse.domain.Supplier supplier, List<Product> assortment) {
         Set<Long> currentIds = new LinkedHashSet<>();
         for (Product p : supplier.getSuppliedProducts()) {
             currentIds.add(p.getId());
@@ -480,13 +499,13 @@ public class DataSeeder implements CommandLineRunner {
         }
     }
 
-    private com.accountingsystem.warehouse.Supplier findOrCreateSupplier(
-            List<com.accountingsystem.warehouse.Supplier> existing, String name, String address, String edrpou, String phone) {
+    private com.accountingsystem.warehouse.domain.Supplier findOrCreateSupplier(
+            List<com.accountingsystem.warehouse.domain.Supplier> existing, String name, String address, String edrpou, String phone) {
         return existing.stream()
                 .filter(s -> name.equals(s.getName()) || edrpou.equals(s.getEdrpou()))
                 .findFirst()
                 .orElseGet(() -> {
-                    com.accountingsystem.warehouse.Supplier s = new com.accountingsystem.warehouse.Supplier();
+                    com.accountingsystem.warehouse.domain.Supplier s = new com.accountingsystem.warehouse.domain.Supplier();
                     s.setName(name);
                     s.setAddress(address);
                     s.setEdrpou(edrpou);
