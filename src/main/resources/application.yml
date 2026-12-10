@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: AccountingSystem
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/accounting_system
+    username: postgres
+    password: ${DB_PASSWORD:10112006Dr}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+accounting:
+  store-id: 1
+  prints-dir: ./output/prints
+  scheduler:
+    auto-close-cron: "0 59 23 * * *"
+  prro:
+    simulate-failure: false
