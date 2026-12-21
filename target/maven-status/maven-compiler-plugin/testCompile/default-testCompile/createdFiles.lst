@@ -1,4 +1,10 @@
 com\accountingsystem\pos\service\PosFiscalPrroAndZReportTest.class
+com\accountingsystem\pos\service\PosAdvancedOperationsTest.class
 com\accountingsystem\pos\service\PosFoodServiceAndSelfServiceTest$1.class
 com\accountingsystem\pos\service\PosFoodServiceAndSelfServiceTest.class
+com\accountingsystem\warehouse\service\WarehouseSupplyAndWriteOffTest.class
+com\accountingsystem\users\service\UserAndLoyaltyServiceTest.class
+com\accountingsystem\core\service\AccountingSystemTest.class
+com\accountingsystem\pricetag\service\PriceTagManagerTest.class
+com\accountingsystem\pos\service\TerminalStateMachineTest.class
 com\accountingsystem\warehouse\service\WarehouseInventoryAndTransferTest.class

@@ -248,23 +248,23 @@ public class AccountingSystem implements IPriceSyncReceiver {
                 ? totalRevenue.divide(BigDecimal.valueOf(completedCount), 2, RoundingMode.HALF_UP)
                 : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
 
-        return new SalesAnalytics(
-                start,
-                end,
-                receipts.size(),
-                paid,
-                unfiscalized,
-                returned,
-                voided,
-                cancelled,
-                totalRevenue.setScale(2, RoundingMode.HALF_UP),
-                cashRevenue.setScale(2, RoundingMode.HALF_UP),
-                cardRevenue.setScale(2, RoundingMode.HALF_UP),
-                average,
-                byCategory,
-                soldItems,
-                topProducts
-        );
+        return SalesAnalytics.builder()
+                .start(start)
+                .end(end)
+                .totalReceipts(receipts.size())
+                .paidReceipts(paid)
+                .unfiscalizedReceipts(unfiscalized)
+                .returnedReceipts(returned)
+                .voidedReceipts(voided)
+                .cancelledReceipts(cancelled)
+                .totalRevenue(totalRevenue.setScale(2, RoundingMode.HALF_UP))
+                .cashRevenue(cashRevenue.setScale(2, RoundingMode.HALF_UP))
+                .cardRevenue(cardRevenue.setScale(2, RoundingMode.HALF_UP))
+                .averageReceipt(average)
+                .revenueByCategory(byCategory)
+                .soldItems(soldItems)
+                .topProducts(topProducts)
+                .build();
     }
 
     public Shift openShift(Shift shift) {

@@ -3,6 +3,7 @@ package com.accountingsystem.core.service;
 import com.accountingsystem.catalog.domain.ProductCategory;
 import com.accountingsystem.catalog.domain.UnitOfMeasure;
 import com.accountingsystem.pos.domain.PaymentType;
+import lombok.Builder;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -13,6 +14,7 @@ import java.util.Map;
  * Aggregated sales analytics, per-item sales journal with cashier attribution,
  * and top-selling product summary returned by {@link AccountingSystem#viewAnalytics(DateRange)}.
  */
+@Builder
 public record SalesAnalytics(
         LocalDateTime start,
         LocalDateTime end,
